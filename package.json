@@ -1,0 +1,24 @@
+{
+  "name": "google-photos-batch-trash",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cautious Playwright CLI for counting and moving Google Photos timeline items to trash in confirmed batches.",
+  "type": "module",
+  "bin": {
+    "google-photos-cleanup": "./src/google-photos-cleanup.mjs",
+    "activate-remote": "./src/activate-remote.mjs"
+  },
+  "scripts": {
+    "count": "node src/google-photos-cleanup.mjs --count-only",
+    "dry-run": "node src/google-photos-cleanup.mjs --dry-run --batch-size 1000",
+    "trash": "node src/google-photos-cleanup.mjs --execute --batch-size 1000",
+    "activate": "node src/activate-remote.mjs",
+    "check": "node --check src/google-photos-cleanup.mjs && node --check src/activate-remote.mjs && node --check src/git-askpass.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright-core": "^1.53.0"
+  }
+}
